@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>ОКОП // БИОУГРОЗА — CAM-07 · holdout v12 · мягкий свет + левый огонь</title>
+<meta name="theme-color" content="#07090a">
+<title>ОКОП // БИОУГРОЗА — CAM-07 · Telegram Web App · v13</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/play@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/play@5/700.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
   --bg:#07090a; --panel:rgba(10,15,12,.92); --panel2:rgba(14,20,16,.85);
@@ -179,6 +181,7 @@ canvas#lens{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-even
 .corner.bl{bottom:6px;left:6px;border-width:0 0 2px 2px}.corner.br{bottom:6px;right:6px;border-width:0 2px 2px 0}
 .scr-tag{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--dim);display:flex;align-items:center;gap:8px}
 .scr-tag .rec-dot{width:8px;height:8px}
+.scr-tag .hbtn{margin-left:auto;width:34px;height:34px;font-size:14px;flex:none}
 h1.title{font-family:var(--disp);font-size:clamp(26px,5vw,44px);letter-spacing:3px;margin:10px 0 2px;color:var(--ink);
   text-shadow:0 0 24px var(--phos-glow),3px 3px 0 rgba(0,0,0,.85)}
 h1.title em{font-style:normal;color:var(--ember);text-shadow:0 0 24px rgba(255,106,42,.5)}
@@ -218,25 +221,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:18px;background:var(--ambe
 .bigbtn.red:hover{background:rgba(255,59,48,.22);box-shadow:0 0 26px rgba(255,59,48,.35)}
 .statline{margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .statline b{color:var(--phos)}
+#bestLine{color:var(--amber)}
 .keys-list{font-family:var(--mono);font-size:10.5px;line-height:2;color:var(--dim);letter-spacing:.5px}
 .keys-list b{color:var(--ink);border:1px solid var(--line2);padding:0 5px;margin-right:4px;font-size:9.5px}
-.asset-note{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.5px;line-height:1.7;margin-bottom:10px}
-.asset-note b{color:var(--amber)}
-.asset-models{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:820px){.asset-models{grid-template-columns:1fr}}
-.asset-card{border:1px solid var(--line2);background:rgba(12,18,14,.5);padding:12px;transition:.15s}
-.asset-card.drag{border-color:var(--amber);box-shadow:0 0 16px rgba(255,179,71,.3);background:rgba(40,30,8,.4)}
-.a-title{font-family:var(--disp);font-size:12px;letter-spacing:2px;color:var(--ink);margin-bottom:6px}
-.a-status{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.5px;display:block;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.a-status.ok{color:var(--phos)}
-.a-status.bad{color:var(--red)}
-.a-btns{display:flex;gap:6px;margin-bottom:6px}
-.asset-sounds{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
-@media(max-width:820px){.asset-sounds{grid-template-columns:1fr}}
-.snd-row{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(10,16,12,.4);padding:5px 8px}
-.snd-row .s-name{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--ink);width:118px;flex:none}
-.snd-row .a-status{flex:1;margin:0;min-width:0}
-.snd-row .tbtn{padding:4px 7px;font-size:9px;flex:none}
 .endstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 @media(max-width:560px){.endstats{grid-template-columns:repeat(2,1fr)}}
 .est{border:1px solid var(--line);background:rgba(10,16,12,.5);padding:10px}
@@ -364,7 +351,9 @@ setTimeout(function(){
 <div class="screen" id="menu">
   <div class="panel">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-    <div class="scr-tag"><span class="rec-dot"></span>BODYCAM · НАЙДЕНАЯ ЗАПИСЬ · 03:12 · HOLDOUT BUILD v12</div>
+    <div class="scr-tag"><span class="rec-dot"></span>TELEGRAM WEB APP · BODYCAM · HOLDOUT v13
+      <button class="hbtn" data-act="sound" title="Звук вкл/выкл"><span data-sound-icon>🔊</span></button>
+    </div>
     <h1 class="title">ОКОП<em>//</em>БИОУГРОЗА</h1>
     <div class="subtitle">СЕКТОР К-9 · ПОСЛЕ УДАРА · ЗАПИСЬ CAM-07</div>
     <div class="menu-grid">
@@ -378,17 +367,13 @@ setTimeout(function(){
           прыгают сверху через бруствер.</p>
           <p>Задача: добраться до <b>ШТАБА</b> и <i>удержать сектор 45 секунд</i>, пока идёт эвакуация.
           Ищи ящики с патронами и аптечки. Фонарь — твой единственный друг. <i>Не стой на месте.</i></p>
-          <p class="upd">v10: <b>УДАР ПРИКЛАДОМ</b> — <span class="blood">V / ПКМ / кнопка «ПРИКЛАД»</span>.
+          <p class="upd">УДАР ПРИКЛАДОМ — <span class="blood">V / ПКМ / кнопка «ПРИКЛАД»</span>.
           Кончились патроны — автомат становится дубиной. Бьёт по дуге, отбрасывает, валит бегунов с одного удара.</p>
-          <p class="upd">v11: <b>ТВОИ МОДЕЛИ И ЗВУКИ</b> — панель «МОИ МОДЕЛИ И ЗВУКИ» ниже.
-          Загрузи свои .glb оружия и зомби + аудиофайлы: они сохранятся в браузере и будут использоваться в каждом заходе.</p>
-          <p class="upd">v12: <b>МЯГКИЙ ФОНАРЬ</b> — больше не слепит в упор: свет сам приглушается у стен и зомби,
-          окопы стали светлее, видны силуэты вне луча. <b>Вторая кнопка ОГОНЬ слева</b> — стреляй большим пальцем левой руки.</p>
         </div>
         <div class="sect-label">УПРАВЛЕНИЕ</div>
         <div class="keys-list">
           <b>WASD</b>движение <b>SHIFT</b>спринт <b>ЛКМ</b>огонь <b>V/ПКМ</b>удар прикладом<br>
-          <b>R</b>перезарядка <b>H</b>аптечка <b>F</b>фонарь <b>ESC</b>пауза
+          <b>R</b>перезарядка <b>H</b>аптечка <b>F</b>фонарь <b>ESC</b>пауза · на телефоне — джойстик и кнопки
         </div>
       </div>
       <div>
@@ -398,47 +383,19 @@ setTimeout(function(){
           <button class="dbtn active" data-act="diff:sold">БОЕЦ<small>штатный режим</small></button>
           <button class="dbtn" data-act="diff:vet">ВЕТЕРАН<small>быстрые · злые</small></button>
         </div>
-        <div class="sect-label">КАЛИБРОВКА КАМЕРЫ И УПРАВЛЕНИЯ</div>
+        <div class="sect-label">КАЛИБРОВКА</div>
         <div id="menuSettings">
           <div class="set-row"><label>ЯРКОСТЬ</label><input type="range" data-set="bright" min="60" max="180" value="120"><output data-val="bright">120%</output></div>
-          <div class="set-row"><label>ФОНАРЬ</label><input type="range" data-set="flash" min="40" max="220" value="120"><output data-val="flash">120%</output></div>
-          <div class="set-row"><label>ОБЗОР</label><input type="range" data-set="fov" min="85" max="115" value="100"><output data-val="fov">100%</output></div>
           <div class="set-row"><label>ЧУВСТВ.</label><input type="range" data-set="sens" min="40" max="200" value="100"><output data-val="sens">100%</output></div>
-          <div class="tgl-row">
-            <button class="tbtn" data-act="effects">BODYCAM-ЭФФЕКТЫ: ВКЛ</button>
-            <button class="tbtn" data-act="quality">КАЧЕСТВО: СБАЛАНС.</button>
-            <button class="tbtn" data-act="sound">ЗВУК: ВКЛ</button>
-          </div>
         </div>
         <button class="bigbtn" data-act="start">▶ НАЧАТЬ ЗАПИСЬ</button>
         <div class="statline">
           <span>RENDER: <b id="statRender">—</b> · POST: <b id="statPost">—</b> · FPS: <b id="statFps">—</b></span>
-          <span id="modelsLine">МОДЕЛИ: ГЕНЕРАЦИЯ…</span>
+          <span id="modelsLine">АССЕТЫ: 0/9 · ЗАГРУЗКА…</span>
+          <span id="bestLine">РЕКОРД: 0</span>
         </div>
       </div>
     </div>
-    <div class="sect-label">МОИ МОДЕЛИ И ЗВУКИ · ХРАНЯТСЯ В БРАУЗЕРЕ (IndexedDB)</div>
-    <div class="asset-note">Верни ассеты из своей v9: загрузи <b>.glb / .gltf</b> (без Draco-сжатия) и аудиофайлы — они заменят стандартные модели и синтез-звук и <b>сохранятся после перезагрузки</b>. Анимации зомби (walk/run/attack/death) подхватываются из GLB автоматически. Файлы можно перетащить прямо на карточки. Пусто = процедурные модели.</div>
-    <div class="asset-models">
-      <div class="asset-card" data-drop="weaponModel">
-        <div class="a-title">🔫 МОДЕЛЬ ОРУЖИЯ</div>
-        <span class="a-status" data-astatus="weaponModel">СТАНДАРТ · ПРОЦЕДУРНЫЙ АК-12</span>
-        <div class="a-btns"><button class="tbtn" data-asset="weaponModel">ВЫБРАТЬ .GLB</button><button class="tbtn" data-aclear="weaponModel">✕ СБРОС</button></div>
-        <div class="set-row"><label>РАЗВОРОТ</label><input type="range" data-cal="wRot" min="-180" max="180" value="0"><output data-calval="wRot">0°</output></div>
-        <div class="set-row"><label>МАСШТАБ</label><input type="range" data-cal="wScale" min="40" max="220" value="100"><output data-calval="wScale">100%</output></div>
-      </div>
-      <div class="asset-card" data-drop="zombieModel">
-        <div class="a-title">🧟 МОДЕЛЬ ЗОМБИ</div>
-        <span class="a-status" data-astatus="zombieModel">СТАНДАРТ · ПРОЦЕДУРНЫЙ</span>
-        <div class="a-btns"><button class="tbtn" data-asset="zombieModel">ВЫБРАТЬ .GLB</button><button class="tbtn" data-aclear="zombieModel">✕ СБРОС</button></div>
-        <div class="set-row"><label>РАЗВОРОТ</label><input type="range" data-cal="zRot" min="-180" max="180" value="0"><output data-calval="zRot">0°</output></div>
-        <div class="set-row"><label>МАСШТАБ</label><input type="range" data-cal="zScale" min="40" max="220" value="100"><output data-calval="zScale">100%</output></div>
-      </div>
-    </div>
-    <div class="asset-sounds" id="assetSounds"></div>
-    <div class="tgl-row"><button class="tbtn" data-act="resetassets">↺ ВСЁ К СТАНДАРТНЫМ</button></div>
-    <input type="file" id="fileModel" accept=".glb,.gltf" style="display:none">
-    <input type="file" id="fileSound" accept="audio/*" style="display:none">
   </div>
 </div>
 
@@ -448,10 +405,12 @@ setTimeout(function(){
     <div class="scr-tag"><span class="rec-dot" style="animation:none;opacity:.3"></span>ЗАПИСЬ ПРИОСТАНОВЛЕНА</div>
     <h1 class="title">ПАУЗА</h1>
     <div class="subtitle">CAM-07 · БУФЕР УДЕРЖАН</div>
-    <div class="sect-label">КАЛИБРОВКА КАМЕРЫ И УПРАВЛЕНИЯ</div>
+    <div class="sect-label">КАЛИБРОВКА</div>
     <div id="pauseSettings"></div>
     <button class="bigbtn green" data-act="resume">▶ ПРОДОЛЖИТЬ</button>
     <div class="tgl-row" style="margin-top:10px">
+      <button class="tbtn" data-act="sound">ЗВУК: ВКЛ</button>
+      <button class="tbtn" data-act="flip">РАЗВОРОТ МОДЕЛЕЙ: A</button>
       <button class="tbtn" data-act="restart">↺ НАЧАТЬ ЗАНОВО</button>
     </div>
   </div>
@@ -491,7 +450,7 @@ setTimeout(function(){
     <h1 class="title" style="font-size:24px">НЕ УДАЛОСЬ ЗАГРУЗИТЬ ДВИЖОК</h1>
     <div class="story" style="margin-top:12px">
       <p>Не удалось скачать Three.js с CDN. Проверь интернет/VPN и открой файл в <b>Chrome</b>.</p>
-      <p>Открывай файл в Chrome, а не во встроенном просмотрщике.</p>
+      <p>Открывай игру через бота в Telegram или в Chrome, а не во встроенном просмотрщике.</p>
       <p id="fallbackErr" style="color:#ff8d84;font-size:11px"></p>
     </div>
   </div>
@@ -536,7 +495,7 @@ const EVAC_TOTAL=45;
 
 const G={mode:'boot',elapsed:0,phase:'reach',evac:EVAC_TOTAL,wave:1,spawnT:2.5,inZone:false,
   announceT:0,hitT:0,dmgT:0,dmgAng:0,shake:0,glitch:0,whiteFade:0,batWarned:false,deathT:0,winT:0,
-  autoQ:false,hintT:12,boomT:8,skyFlash:0,menuT:0,lowFpsT:0,
+  autoQ:false,hintT:12,boomT:8,skyFlash:0,menuT:0,lowFpsT:0,best:0,flip:false,
   stats:{shots:0,hits:0,kills:0,head:0,meleeK:0,dmg:0}};
 const P={x:0,z:0,yaw:0,pitch:0,vx:0,vz:0,hp:100,stam:100,mag:30,reserve:90,med:1,hr:72,br:16,
   bob:0,moveAmt:0,sprintAmt:0,recoil:0,kick:0,bloomAcc:0,fireT:0,reloading:false,reloadT:0,reloadDone:false,
@@ -555,8 +514,50 @@ const els={};
  'reloadHint','btnMelee','meleeCd','meleeCdM','cross','hitmark','dmgRing','feed','announce','annTitle','annSub','hintBar','lockHint',
  'mobile','joyZone','joyBase','joyNub','lookZone','mFire','mFireL','mMelee','mReload','mMed','mFlash','rotateHint',
  'menu','pause','dead','won','boot','bootLines','fallback','fallbackErr','menuSettings','pauseSettings',
- 'statRender','statPost','statFps','modelsLine','deadStats','wonStats','grade','gradeLabel'
+ 'statRender','statPost','statFps','modelsLine','bestLine','deadStats','wonStats','grade','gradeLabel'
 ].forEach(k=>{els[k]=$(k);});
+
+/* ================= telegram web app ================= */
+const TG=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+const inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+function initTG(){
+  if(!TG)return;
+  try{TG.ready();TG.expand();}catch(e){}
+  try{if(TG.disableVerticalSwipes)TG.disableVerticalSwipes();}catch(e){}
+  try{if(TG.enableClosingConfirmation)TG.enableClosingConfirmation();}catch(e){}
+  try{if(TG.setHeaderColor)TG.setHeaderColor('#07090a');}catch(e){}
+  try{if(TG.setBackgroundColor)TG.setBackgroundColor('#07090a');}catch(e){}
+  try{if(TG.setBottomBarColor)TG.setBottomBarColor('#07090a');}catch(e){}
+  try{TG.onEvent('viewportChanged',()=>{onResize();});}catch(e){}
+  try{if(TG.BackButton)TG.BackButton.onClick(()=>{if(G.mode==='playing')openPause();else if(G.mode==='paused')resumeGame();});}catch(e){}
+  try{
+    if(TG.CloudStorage){
+      TG.CloudStorage.getItems(['cam_bright','cam_sens','cam_diff','cam_best','cam_flip'],(err,vals)=>{
+        if(err||!vals)return;
+        if(vals.cam_bright){SET.bright=clamp(parseFloat(vals.cam_bright)||1.2,0.6,1.8);applySetting('bright');}
+        if(vals.cam_sens)SET.sens=clamp(parseFloat(vals.cam_sens)||1,0.4,2);
+        if(vals.cam_diff&&DIFF[vals.cam_diff])SET.diff=vals.cam_diff;
+        if(vals.cam_best)G.best=parseInt(vals.cam_best,10)||0;
+        if(vals.cam_flip){G.flip=vals.cam_flip==='1';applyFlip();}
+        syncSettingsUI();updateBestLine();
+      });
+    }
+  }catch(e){}
+}
+function tgSave(k,v){try{localStorage.setItem(k,String(v));}catch(e){}try{if(TG&&TG.CloudStorage)TG.CloudStorage.setItem(k,String(v));}catch(e){}}
+function tgHaptic(kind){try{if(TG&&TG.HapticFeedback){if(kind==='success'||kind==='error'||kind==='warning')TG.HapticFeedback.notificationOccurred(kind);else TG.HapticFeedback.impactOccurred(kind);}}catch(e){}}
+function tgBack(vis){try{if(TG&&TG.BackButton){if(vis)TG.BackButton.show();else TG.BackButton.hide();}}catch(e){}}
+function updateBestLine(){els.bestLine.textContent='РЕКОРД: '+G.best;}
+function loadLocalPrefs(){
+  try{
+    const lb=parseFloat(localStorage.getItem('cam_bright'));if(lb)SET.bright=clamp(lb,0.6,1.8);
+    const ls=parseFloat(localStorage.getItem('cam_sens'));if(ls)SET.sens=clamp(ls,0.4,2);
+    const ld=localStorage.getItem('cam_diff');if(ld&&DIFF[ld])SET.diff=ld;
+    G.best=parseInt(localStorage.getItem('cam_best'),10)||0;
+    G.flip=localStorage.getItem('cam_flip')==='1';
+  }catch(e){}
+}
+function calcScore(won){return G.stats.kills*100+G.stats.head*50+G.stats.meleeK*75+(won?1000+Math.round(P.hp)*5:0);}
 
 /* ================= audio ================= */
 const AU={
@@ -667,7 +668,7 @@ const AU={
   thud(){ if(this.playCustom('hit',0.9))return; this.tone('sine',95,38,0.14,0.7); this.hiss(0.09,0.42,0,['lowpass',300,0.8]); },
   splat(){ if(this.playCustom('hit',0.7))return; this.hiss(0.16,0.4,0,['lowpass',1000,0.7]); this.hiss(0.05,0.12,0.02,['highpass',2500,1]); },
   step(v){ this.hiss(0.06,0.1*v,0,['lowpass',380+rand(0,160),0.8]); },
-  hurt(){ if(this.playCustom('hurt',0.9))return; this.tone('sine',120,45,0.16,0.5); this.hiss(0.12,0.3,0,['lowpass',500,0.8]); },
+  hurt(){ this.tone('sine',120,45,0.16,0.5); this.hiss(0.12,0.3,0,['lowpass',500,0.8]); },
   groan(dist,pan){ const v=clamp(1-dist/22,0,1)*0.38; if(v<0.02)return;
     if(this.playCustom('groan',v*2.4,pan,rand(0.92,1.08)))return;
     const f=rand(65,125);
@@ -676,9 +677,9 @@ const AU={
   screech(pan){ this.tone('sawtooth',280,540,0.28,0.2,0,['lowpass',900,1],pan); },
   zdeath(pan){ if(this.playCustom('zdeath',0.85,pan))return; this.tone('sawtooth',130,32,0.5,0.3,0,['lowpass',550,1],pan); this.splat(); },
   boom(){ this.hiss(1.8,0.3,0,['lowpass',110,0.7]); this.tone('sine',46,30,1.1,0.22); },
-  pickup(){ if(this.playCustom('pickup',0.7))return; this.tone('square',880,880,0.06,0.16); this.tone('square',1320,1320,0.08,0.16,0.07); },
-  med(){ if(this.playCustom('pickup',0.7))return; this.tone('sine',520,520,0.18,0.15); this.tone('sine',780,780,0.2,0.15,0.12); },
-  horn(){ if(this.playCustom('horn',0.85))return; this.tone('sawtooth',62,58,0.8,0.32,0,['lowpass',400,1]); this.tone('sawtooth',93,88,0.8,0.18,0,['lowpass',420,1]); },
+  pickup(){ this.tone('square',880,880,0.06,0.16); this.tone('square',1320,1320,0.08,0.16,0.07); },
+  med(){ this.tone('sine',520,520,0.18,0.15); this.tone('sine',780,780,0.2,0.15,0.12); },
+  horn(){ this.tone('sawtooth',62,58,0.8,0.32,0,['lowpass',400,1]); this.tone('sawtooth',93,88,0.8,0.18,0,['lowpass',420,1]); },
   win(){ const n=[392,523,659,784];
     for(let i=0;i<n.length;i++) this.tone('triangle',n[i],n[i],0.32,0.2,i*0.13);
     this.tone('square',1560,1560,0.05,0.1,0.62); this.tone('square',1560,1560,0.05,0.1,0.76);
@@ -1976,6 +1977,7 @@ function doShot(){
   flashSpr.scale.set(rand(0.22,0.36),rand(0.22,0.36),1);
   flashSpr.material.rotation=rand(0,TAU);
   AU.shot();
+  tgHaptic('light');
   P.kick=Math.min(1,P.kick+0.5);
   P.recoil+=0.0045;
   G.shake=Math.max(G.shake,0.05);
@@ -1999,7 +2001,7 @@ function doMeleeHit(){
   }
   P.lungeX=fx*2.6;P.lungeZ=fz*2.6;
   P.roll-=0.05;
-  if(any){AU.thud();AU.splat();G.shake=Math.max(G.shake,0.3);P.meleeSpike=16;}
+  if(any){AU.thud();AU.splat();G.shake=Math.max(G.shake,0.3);P.meleeSpike=16;tgHaptic('medium');}
 }
 function startMelee(){
   if(G.mode!=='playing'||P.meleeCd>0||P.reloading||P.meleeT>=0)return;
@@ -2103,55 +2105,46 @@ function updateWeapon(dt){
   muzzleLight.intensity=wFlashT>0?22*(wFlashT/0.05):0;
 }
 
-/* ================= custom assets (модели и звуки игрока) ================= */
+/* ================= auto assets: /models + /sounds (GitHub Pages) ================= */
 const gltfLoader=new GLTFLoader();
-const SND_SLOTS=[['shot','ВЫСТРЕЛ'],['reload','ПЕРЕЗАРЯДКА'],['melee','ВЗМАХ ПРИКЛАДА'],['hit','УДАР / ПОПАДАНИЕ'],['groan','СТОН ЗОМБИ'],['zdeath','СМЕРТЬ ЗОМБИ'],['hurt','УРОН ИГРОКА'],['pickup','ПОДБОР'],['empty','ПУСТОЙ МАГАЗИН'],['horn','СИРЕНА ВОЛНЫ']];
-const CAL={wRot:0,wScale:1,zRot:0,zScale:1};
-try{
-  CAL.wRot=parseFloat(localStorage.getItem('cam07_wRot'))||0;
-  CAL.wScale=parseFloat(localStorage.getItem('cam07_wScale'))||1;
-  CAL.zRot=parseFloat(localStorage.getItem('cam07_zRot'))||0;
-  CAL.zScale=parseFloat(localStorage.getItem('cam07_zScale'))||1;
-}catch(e){}
-let weaponGLB=null,zombieGLB=null,weaponWrap=null,procGun=null,pendingSlot=null;
 const hitboxMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
-const AssetDB={
-  db:null,ok:false,
-  open(){return new Promise(res=>{
-    try{
-      const rq=indexedDB.open('cam07_assets',1);
-      rq.onupgradeneeded=()=>{rq.result.createObjectStore('files');};
-      rq.onsuccess=()=>{this.db=rq.result;this.ok=true;res(true);};
-      rq.onerror=()=>res(false);
-    }catch(e){res(false);}
-  });},
-  put(id,rec){return new Promise(res=>{
-    if(!this.ok)return res(false);
-    try{const tx=this.db.transaction('files','readwrite');tx.objectStore('files').put(rec,id);
-      tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);}catch(e){res(false);}
-  });},
-  del(id){return new Promise(res=>{
-    if(!this.ok)return res(false);
-    try{const tx=this.db.transaction('files','readwrite');tx.objectStore('files').delete(id);
-      tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);}catch(e){res(false);}
-  });},
-  all(){return new Promise(res=>{
-    if(!this.ok)return res([]);
-    try{
-      const tx=this.db.transaction('files','readonly');
-      const rq=tx.objectStore('files').openCursor();
-      const out=[];
-      rq.onsuccess=()=>{const c=rq.result;if(c){out.push({id:c.key,rec:c.value});c.continue();}else res(out);};
-      rq.onerror=()=>res([]);
-    }catch(e){res([]);}
-  });}
+let weaponGLB=null,zombieGLB=null,weaponWrap=null,procGun=null;
+const MODEL_FILES={weaponModel:'models/weapon model.glb',zombieModel:'models/zombie model.glb'};
+const SOUND_FILES={
+  shot:'sounds/shot.mp3',
+  empty:'sounds/empty magazine.mp3',
+  reload:'sounds/reload.mp3',
+  melee:'sounds/a swing of the rifle butt.mp3',
+  hit:'sounds/hit.mp3',
+  zdeath:'sounds/death of a zombie.mp3',
+  groan:'sounds/zombie groan.mp3'
 };
-function setAssetStatus(id,text,cls){
-  const el=document.querySelector('[data-astatus="'+id+'"]');
-  if(el){el.textContent=text;el.className='a-status'+(cls?' '+cls:'');}
+let assetsDone=0,assetsOk=0;
+const ASSETS_TOTAL=9;
+function assetTick(ok){
+  assetsDone++;if(ok)assetsOk++;
+  els.modelsLine.textContent='АССЕТЫ: '+assetsDone+'/'+ASSETS_TOTAL+
+    (assetsDone>=ASSETS_TOTAL?(assetsOk===ASSETS_TOTAL?' · ГОТОВО':' · ЗАПАСНЫЕ ВКЛ'):' · ЗАГРУЗКА…');
 }
-function updateModelsLine(){
-  els.modelsLine.textContent='МОДЕЛИ: '+((weaponGLB||zombieGLB)?'ПОЛЬЗОВАТЕЛЬСКИЕ':'ПРОЦЕДУРНЫЕ')+' · ГОТОВО';
+function autoLoadAssets(){
+  gltfLoader.load(encodeURI(MODEL_FILES.weaponModel),g=>{weaponGLB=g;applyWeaponModel();assetTick(true);},undefined,()=>assetTick(false));
+  gltfLoader.load(encodeURI(MODEL_FILES.zombieModel),g=>{zombieGLB=g;applyZombieModel();assetTick(true);},undefined,()=>assetTick(false));
+  for(const id in SOUND_FILES)loadSoundFromURL(id,SOUND_FILES[id]);
+}
+async function loadSoundFromURL(id,path){
+  try{
+    const r=await fetch(encodeURI(path));
+    if(!r.ok)throw new Error('http');
+    const buf=await r.arrayBuffer();
+    AU.customRaw[id]=buf;
+    if(AU.ctx)AU.decodeCustom();
+    assetTick(true);
+  }catch(e){assetTick(false);}
+}
+function applyFlip(){
+  const extra=G.flip?Math.PI:0;
+  if(weaponWrap)weaponWrap.rotation.y=extra;
+  for(let i=0;i<zombies.length;i++){const w=zombies[i].modelWrap;if(w)w.rotation.y=Math.PI+extra;}
 }
 function applyWeaponModel(){
   if(weaponWrap){gun.remove(weaponWrap);weaponWrap=null;}
@@ -2170,8 +2163,7 @@ function applyWeaponModel(){
   m.position.sub(c);
   weaponWrap.add(m);
   weaponWrap.position.set(0,-0.02,-0.12);
-  weaponWrap.rotation.y=CAL.wRot*Math.PI/180;
-  weaponWrap.scale.setScalar(CAL.wScale);
+  weaponWrap.rotation.y=G.flip?Math.PI:0;
   gun.add(weaponWrap);
 }
 function applyZombieModel(){
@@ -2193,8 +2185,7 @@ function applyZombieModel(){
     const c=box2.getCenter(new THREE.Vector3());
     clone.position.x-=c.x;clone.position.z-=c.z;clone.position.y-=box2.min.y;
     const wrap=new THREE.Group();wrap.add(clone);
-    wrap.rotation.y=CAL.zRot*Math.PI/180;
-    wrap.scale.setScalar(CAL.zScale);
+    wrap.rotation.y=Math.PI+(G.flip?Math.PI:0);
     z.grp.add(wrap);z.modelWrap=wrap;
     z.mixer=new THREE.AnimationMixer(clone);
     z.actions={};
@@ -2224,114 +2215,6 @@ function updateZombieAnims(z,dt){
     }
   }
   if(z.actions.walk&&z.actions.walk.isRunning())z.actions.walk.timeScale=clamp(z.speed*0.55,0.4,2.5);
-}
-function loadModelAsset(id,buf,name){
-  return new Promise(res=>{
-    gltfLoader.parse(buf,'',g=>{
-      if(id==='weaponModel'){weaponGLB=g;applyWeaponModel();}
-      else{zombieGLB=g;applyZombieModel();}
-      setAssetStatus(id,'✓ '+name,'ok');
-      updateModelsLine();
-      res(true);
-    },()=>{setAssetStatus(id,'✕ ОШИБКА ФАЙЛА','bad');res(false);});
-  });
-}
-function loadSoundAsset(slot,buf,name){
-  AU.customRaw[slot]=buf;
-  if(AU.ctx)AU.decodeCustom();
-  setAssetStatus('snd_'+slot,'✓ '+name,'ok');
-}
-async function handleAssetFile(slot,file){
-  if(!slot||!file)return;
-  try{
-    const buf=await file.arrayBuffer();
-    const isModel=slot==='weaponModel'||slot==='zombieModel';
-    const id=isModel?slot:'snd_'+slot;
-    let ok=true;
-    if(isModel)ok=await loadModelAsset(id,buf,file.name);
-    else loadSoundAsset(slot,buf,file.name);
-    if(ok)AssetDB.put(id,{name:file.name,buf});
-  }catch(e){setAssetStatus(slot,'✕ ОШИБКА','bad');}
-}
-async function clearAsset(slot){
-  const isModel=slot==='weaponModel'||slot==='zombieModel';
-  const id=isModel?slot:'snd_'+slot;
-  AssetDB.del(id);
-  if(slot==='weaponModel'){weaponGLB=null;applyWeaponModel();}
-  else if(slot==='zombieModel'){zombieGLB=null;applyZombieModel();}
-  else{delete AU.customBuf[slot];delete AU.customRaw[slot];}
-  setAssetStatus(id,'СТАНДАРТ','');
-  updateModelsLine();
-}
-async function resetAllAssets(){
-  await clearAsset('weaponModel');
-  await clearAsset('zombieModel');
-  for(let i=0;i<SND_SLOTS.length;i++)await clearAsset(SND_SLOTS[i][0]);
-  addFeed('▸ АССЕТЫ СБРОШЕНЫ К СТАНДАРТНЫМ','warn');
-}
-async function restoreAssets(){
-  await AssetDB.open();
-  const all=await AssetDB.all();
-  for(let i=0;i<all.length;i++){
-    const id=all[i].id,rec=all[i].rec;
-    if(id==='weaponModel'||id==='zombieModel')await loadModelAsset(id,rec.buf,rec.name);
-    else if(id.indexOf('snd_')===0)loadSoundAsset(id.slice(4),rec.buf,rec.name);
-  }
-  updateModelsLine();
-}
-function applyCal(key){
-  try{localStorage.setItem('cam07_'+key,String(CAL[key]));}catch(e){}
-  if(key==='wRot'&&weaponWrap)weaponWrap.rotation.y=CAL.wRot*Math.PI/180;
-  else if(key==='wScale'&&weaponWrap)weaponWrap.scale.setScalar(CAL.wScale);
-  else if(key==='zRot'||key==='zScale'){
-    for(let i=0;i<zombies.length;i++){
-      const w=zombies[i].modelWrap;
-      if(w){w.rotation.y=CAL.zRot*Math.PI/180;w.scale.setScalar(CAL.zScale);}
-    }
-  }
-  document.querySelectorAll('[data-calval]').forEach(o=>{
-    const k=o.getAttribute('data-calval');
-    o.textContent=(k==='wRot'||k==='zRot')?Math.round(CAL[k])+'°':Math.round(CAL[k]*100)+'%';
-  });
-}
-function bindAssetUI(){
-  const soundsBox=$('assetSounds');
-  let html='';
-  for(let i=0;i<SND_SLOTS.length;i++){
-    const s=SND_SLOTS[i];
-    html+='<div class="snd-row"><span class="s-name">'+s[1]+'</span><span class="a-status" data-astatus="snd_'+s[0]+'">СТАНДАРТ</span><button class="tbtn" data-asset="'+s[0]+'">♪ ФАЙЛ</button><button class="tbtn" data-aclear="'+s[0]+'">✕</button></div>';
-  }
-  soundsBox.innerHTML=html;
-  const fm=$('fileModel'),fs=$('fileSound');
-  document.addEventListener('click',e=>{
-    const b=e.target.closest?e.target.closest('[data-asset],[data-aclear]'):null;
-    if(!b)return;
-    AU.init();AU.resume();AU.ui();
-    if(b.hasAttribute('data-asset')){
-      pendingSlot=b.getAttribute('data-asset');
-      if(pendingSlot==='weaponModel'||pendingSlot==='zombieModel')fm.click();else fs.click();
-    }else clearAsset(b.getAttribute('data-aclear'));
-  });
-  fm.addEventListener('change',()=>{handleAssetFile(pendingSlot,fm.files[0]);fm.value='';});
-  fs.addEventListener('change',()=>{handleAssetFile(pendingSlot,fs.files[0]);fs.value='';});
-  document.querySelectorAll('[data-drop]').forEach(card=>{
-    card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('drag');});
-    card.addEventListener('dragleave',()=>card.classList.remove('drag'));
-    card.addEventListener('drop',e=>{
-      e.preventDefault();card.classList.remove('drag');
-      if(e.dataTransfer.files&&e.dataTransfer.files[0])handleAssetFile(card.getAttribute('data-drop'),e.dataTransfer.files[0]);
-    });
-  });
-  document.querySelectorAll('[data-cal]').forEach(inp=>{
-    const k=inp.getAttribute('data-cal');
-    inp.value=(k==='wRot'||k==='zRot')?Math.round(CAL[k]):Math.round(CAL[k]*100);
-    inp.addEventListener('input',()=>{
-      const v=parseFloat(inp.value);
-      CAL[k]=(k==='wRot'||k==='zRot')?v:v/100;
-      applyCal(k);
-    });
-  });
-  applyCal('wRot');applyCal('zRot');
 }
 
 /* ================= bodycam post ================= */
@@ -2444,6 +2327,7 @@ function updatePlayer(dt){
       pk.taken=true;pk.grp.visible=false;
       if(pk.type==='ammo'){P.reserve=Math.min(240,P.reserve+60);AU.pickup();addFeed('▸ ПАТРОНЫ +60');}
       else{P.med++;AU.pickup();addFeed('▸ АПТЕЧКА +1');}
+      tgHaptic('light');
     }
   }
   const bobY=Math.abs(Math.sin(P.bob))*0.05*P.moveAmt;
@@ -2466,6 +2350,7 @@ function damagePlayer(d,ax,az){
   G.dmgAng=wrapAng(Math.atan2(ax-P.x,-(az-P.z))+P.yaw);
   G.shake=Math.max(G.shake,0.4);
   AU.hurt();
+  tgHaptic('heavy');
   lensSplat();
   if(P.hp<=0)startDeath();
 }
@@ -2474,6 +2359,7 @@ function startDeath(){
   P.firing=false;
   stopBreath();
   AU.flatline();
+  tgHaptic('error');
   exitLock();
 }
 function startWin(){
@@ -2481,6 +2367,7 @@ function startWin(){
   P.firing=false;
   stopBreath();
   AU.win();
+  tgHaptic('success');
   exitLock();
 }
 /* ================= director ================= */
@@ -2748,6 +2635,7 @@ function openPause(){
   els.joyBase.style.display='none';
   showScreen('pause');
   AU.duck(true);
+  tgBack(true);
   exitLock();
 }
 function resumeGame(){
@@ -2755,6 +2643,7 @@ function resumeGame(){
   G.mode='playing';
   hideScreens();
   AU.duck(false);
+  tgBack(true);
   if(!touchMode)requestLock();
 }
 function resetGame(){
@@ -2800,15 +2689,20 @@ function startGame(){
   els.hud.classList.add('on');
   if(touchMode){els.mobile.classList.add('on');checkRotate();}
   else requestLock();
+  tgBack(true);
   showAnnounce('НАЙДИ ШТАБ','СЕКТОР К-9 · СЛЕДУЙ ЗА МАРКЕРОМ ▲',2.6,false);
   AU.ui();
 }
 function showEnd(kind){
   G.mode=kind;
+  tgBack(false);
   const acc=G.stats.shots?Math.round(G.stats.hits/G.stats.shots*100):0;
+  const score=calcScore(kind==='won');
+  let record=false;
+  if(score>G.best){G.best=score;record=true;tgSave('cam_best',score);updateBestLine();}
   const html=statCell(fmtTime(G.elapsed),'ВРЕМЯ ЗАПИСИ')+statCell(G.stats.kills,'ЛИКВИДИРОВАНО')+
     statCell(G.stats.head,'В ГОЛОВУ')+statCell(G.stats.meleeK,'ПРИКЛАДОМ')+
-    statCell(acc+'%','ТОЧНОСТЬ')+statCell(G.wave,'ВОЛНА');
+    statCell(acc+'%','ТОЧНОСТЬ')+statCell(score,'ОЧКИ'+(record?' · РЕКОРД':''));
   if(kind==='dead'){
     els.deadStats.innerHTML=html;
     showScreen('dead');
@@ -2818,6 +2712,7 @@ function showEnd(kind){
     if(P.hp>=75&&acc>=40){gr='S';label='ОБРАЗЦОВЫЙ ОПЕРАТОР<br>ЧИСТАЯ РАБОТА';}
     else if(P.hp>=45){gr='A';label='УВЕРЕННЫЙ БОЕЦ<br>ШТАБ ДОВОЛЕН';}
     else if(P.hp>=20){gr='B';label='ПОТРЁПАН, НО ЖИВ';}
+    if(record)label+='<br>НОВЫЙ РЕКОРД: '+score;
     els.grade.textContent=gr;
     els.gradeLabel.innerHTML=label;
     showScreen('won');
@@ -2831,7 +2726,7 @@ function enterMenu(){
   for(let i=0;i<3;i++)spawnZombie('edge',true);
   P.x=cellX(2);P.z=cellZ(14);
   flashlight.visible=true;
-  updateModelsLine();
+  tgBack(false);
   showScreen('menu');
 }
 function updateMenu(dt){
@@ -2875,17 +2770,13 @@ function syncSettingsUI(){
     const k=out.getAttribute('data-val');
     out.textContent=Math.round(SET[k]*100)+'%';
   });
-  document.querySelectorAll('[data-act="effects"]').forEach(b=>{
-    b.textContent='BODYCAM-ЭФФЕКТЫ: '+(SET.effects?'ВКЛ':'ВЫКЛ');
-    b.classList.toggle('off',!SET.effects);
-  });
-  document.querySelectorAll('[data-act="quality"]').forEach(b=>{
-    b.textContent='КАЧЕСТВО: '+QUAL[SET.quality].name;
-  });
   document.querySelectorAll('[data-act="sound"]').forEach(b=>{
     if(b.classList.contains('tbtn'))b.textContent='ЗВУК: '+(SET.sound?'ВКЛ':'ВЫКЛ');
   });
   document.querySelectorAll('[data-sound-icon]').forEach(s=>{s.textContent=SET.sound?'🔊':'🔇';});
+  document.querySelectorAll('[data-act="flip"]').forEach(b=>{
+    b.textContent='РАЗВОРОТ МОДЕЛЕЙ: '+(G.flip?'B':'A');
+  });
   document.querySelectorAll('.dbtn').forEach(b=>{
     b.classList.toggle('active',b.getAttribute('data-act')==='diff:'+SET.diff);
   });
@@ -2968,11 +2859,9 @@ function bindEvents(){
     else if(act==='resume')resumeGame();
     else if(act==='pause'){if(G.mode==='playing')openPause();}
     else if(act==='sound'){SET.sound=!SET.sound;AU.setMuted(!SET.sound);syncSettingsUI();AU.ui();}
-    else if(act==='effects'){SET.effects=!SET.effects;passBloom.enabled=QUAL[SET.quality].bloom&&SET.effects;syncSettingsUI();AU.ui();}
-    else if(act==='quality'){SET.quality=(SET.quality+1)%3;applyQuality();AU.ui();}
     else if(act==='melee')startMelee();
-    else if(act==='resetassets')resetAllAssets();
-    else if(act.indexOf('diff:')===0){SET.diff=act.slice(5);syncSettingsUI();AU.ui();}
+    else if(act==='flip'){G.flip=!G.flip;applyFlip();tgSave('cam_flip',G.flip?1:0);syncSettingsUI();AU.ui();}
+    else if(act.indexOf('diff:')===0){SET.diff=act.slice(5);tgSave('cam_diff',SET.diff);syncSettingsUI();AU.ui();}
   });
   document.addEventListener('input',e=>{
     const inp=e.target;
@@ -2981,6 +2870,7 @@ function bindEvents(){
     if(!k)return;
     SET[k]=parseFloat(inp.value)/100;
     applySetting(k);
+    tgSave('cam_'+k,SET[k]);
     syncSettingsUI();
   });
   els.rotateHint.addEventListener('click',()=>{els.rotateHint.style.display='none';});
@@ -3134,20 +3024,22 @@ function init(){
   initZombies();
   buildWeapon();
   initPost();
+  loadLocalPrefs();
   els.pauseSettings.innerHTML=els.menuSettings.innerHTML;
   bindEvents();
   bindTouch();
-  bindAssetUI();
   onResize();
+  applySetting('bright');
   applyQuality();
   syncSettingsUI();
+  updateBestLine();
   enterMenu();
-  restoreAssets();
+  initTG();
+  autoLoadAssets();
   const lines=['CAM-07 · ПИТАНИЕ .......... <span class="ok">OK</span>',
     'СЕНСОР ISO 12800 .......... <span class="ok">OK</span>',
-    'ФОНАРЬ: SOFT-REACH ........ <span class="ok">ВКЛ</span>',
-    'МОДЕЛИ: ГЕНЕРАЦИЯ ......... <span class="ok">OK</span>',
-    'АССЕТЫ: IndexedDB ......... <span class="ok">ПОДКЛЮЧЕНО</span>',
+    'TELEGRAM WEB APP .......... <span class="ok">'+(inTG?'ПОДКЛЮЧЕНО':'ВНЕ БОТА')+'</span>',
+    'АССЕТЫ: /models /sounds ... <span class="ok">ЗАГРУЗКА</span>',
     'БУФЕР ЗАПИСИ .............. <span class="ok">ГОТОВ</span>'];
   els.boot.classList.add('on');
   let li=0;
